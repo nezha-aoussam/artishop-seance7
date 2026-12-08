@@ -41,4 +41,13 @@ describe("Panier – tests unitaires (TC01 à TC06)", () => {
     const total = calculerTotal(lignes, { ville: "Rabat", codes: [] });
     expect(total).to.equal(1000);
   });
+  // TC07 : RAMADAN20 répété deux fois ne doit s'appliquer qu'une seule fois
+  it("TC07 - applique RAMADAN20 une seule fois même s'il est saisi deux fois", () => {
+    const lignes = [{ ...tajine, quantity: 2 }]; // 500 MAD
+    const total = calculerTotal(lignes, {
+      ville: "Rabat",
+      codes: ["RAMADAN20", "RAMADAN20"]
+    });
+    expect(total).to.equal(435); // 500 * 0.8 + 35 = 435
+  });
 });
